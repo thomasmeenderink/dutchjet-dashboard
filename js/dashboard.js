@@ -304,6 +304,7 @@ async function loadVisitors(){
   const R = range(period);
   const stale = () => id !== loadId;
   setStatus('Cijfers ophalen…');
+  if (!$('#kpis').innerHTML) $('#kpis').innerHTML = ['Bezoekers', 'Vluchten bekeken', 'WhatsApp-kliks', 'Aanvragen verstuurd'].map(l => kpi(l, null, null, { note: 'laden…' })).join('');
   ['#refs', '#pages', '#sizes', '#locs', '#flights', '#forms', '#contactBars'].forEach(s => { $(s).innerHTML = '<p class="loading">Laden…</p>'; });
   try {
     const tot = await gc('stats/total', { start: iso(R.start), end: iso(R.end) });
@@ -573,6 +574,9 @@ async function loadSeo(){
 /* ---------- login, logout, periods ---------- */
 
 function showDashboard(){
+  document.body.classList.add('signed-in');
+  $('#heroTitle').innerHTML = 'Hoe doet <em>dutchjet.nl</em> het?';
+  $('#heroLead').textContent = 'Bezoekers, vluchten, aanvragen en vindbaarheid in Google, live uit GoatCounter en Search Console.';
   $('#login').hidden = true;
   $('#dash').hidden = false;
   $('#periods').hidden = false;
@@ -584,6 +588,10 @@ function showDashboard(){
 }
 
 function showLogin(msg){
+  document.body.classList.remove('signed-in');
+  $('#heroTitle').innerHTML = 'Jouw <em>dashboard</em>';
+  $('#heroLead').textContent = 'Log in om te zien hoeveel mensen dutchjet.nl bezoeken, welke vluchten ze bekijken, hoeveel aanvragen binnenkomen en hoe de site in Google staat.';
+  setStatus('');
   $('#dash').hidden = true;
   $('#periods').hidden = true;
   $('#logout').hidden = true;

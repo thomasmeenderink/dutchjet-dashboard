@@ -11,54 +11,65 @@
 <link rel="icon" type="image/png" href="images/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/dashboard.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/dashboard.css?v=3">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="./"><img src="images/logo-dutchjet-light.webp" alt="Dutch Jet"><span>Dashboard</span></a>
-  <div class="periods" role="group" aria-label="Periode" id="periods" hidden></div>
-  <button type="button" class="btn-ghost" id="logout" hidden>Uitloggen</button>
+<header class="site">
+  <div class="topbar">
+    <a class="logo" href="./"><img src="images/logo-dutchjet.webp" alt="Dutch Jet"><span>Dashboard</span></a>
+    <nav class="menu" id="subnav" hidden aria-label="Onderdelen">
+      <a href="#overzicht">Overzicht</a>
+      <a href="#vluchten">Vluchten</a>
+      <a href="#aanvragen">Aanvragen</a>
+      <a href="#contact">Contact</a>
+      <a href="#seo">SEO in Google</a>
+    </nav>
+    <button type="button" class="menu-btn" id="logout" hidden>Uitloggen</button>
+  </div>
 </header>
 
-<nav class="subnav" id="subnav" hidden aria-label="Onderdelen">
-  <a href="#overzicht">Overzicht</a>
-  <a href="#vluchten">Vluchten</a>
-  <a href="#aanvragen">Aanvragen</a>
-  <a href="#contact">Contact</a>
-  <a href="#seo">SEO in Google</a>
-</nav>
+<section class="page-hero" id="hero">
+  <img class="page-hero-bg" src="images/header.webp" alt="">
+  <div class="page-hero-inner">
+    <div class="hero-text">
+      <div class="crumbs"><a href="https://www.dutchjet.nl/" rel="noopener noreferrer">dutchjet.nl</a> / Dashboard</div>
+      <h1 id="heroTitle">Jouw <em>dashboard</em></h1>
+      <p class="hero-lead" id="heroLead"></p>
+      <div class="periods" role="group" aria-label="Periode" id="periods" hidden></div>
+      <p class="status" id="status" role="status"></p>
+    </div>
 
-<main>
-  <section class="login" id="login" hidden>
-    <h1>Inloggen</h1>
-    <p>Log in met je eigen GoatCounter-sleutel om de bezoekerscijfers van dutchjet.nl te zien.</p>
-    <form id="loginForm" novalidate>
-      <label for="gcKey">GoatCounter-sleutel</label>
-      <input id="gcKey" type="password" autocomplete="off" spellcheck="false" required placeholder="Plak hier je sleutel">
-      <label class="check"><input type="checkbox" id="remember" checked> Onthoud op dit apparaat</label>
-      <p class="error" id="loginError" role="alert" hidden></p>
-      <button type="submit" class="btn">Inloggen</button>
-    </form>
-    <details class="help">
-      <summary>Hoe kom ik aan een sleutel?</summary>
-      <ol>
-        <li>Vraag de beheerder om je toe te voegen in GoatCounter. Je krijgt dan een mail.</li>
-        <li>Log in op <a href="https://dutchjet.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">dutchjet.goatcounter.com</a> en open <strong>API</strong> (onder je naam).</li>
-        <li>Maak een nieuwe sleutel (<em>New API token</em>) en zet alleen het vinkje bij <strong>Read statistics</strong>.</li>
-        <li>Kopieer de sleutel en plak hem hierboven.</li>
-      </ol>
-      <p>De sleutel blijft alleen in deze browser bewaard. Na uitloggen is hij weg.</p>
-    </details>
-  </section>
+    <div class="login-card" id="login" hidden>
+      <h2>Inloggen met je <em>sleutel</em></h2>
+      <form id="loginForm" novalidate>
+        <label class="field" for="gcKey"><span>GOATCOUNTER-SLEUTEL</span>
+          <input id="gcKey" type="password" autocomplete="off" spellcheck="false" required placeholder="Plak hier je sleutel">
+        </label>
+        <label class="check"><input type="checkbox" id="remember" checked> Onthoud op dit apparaat</label>
+        <p class="error" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="btn">Inloggen</button>
+      </form>
+      <details class="help">
+        <summary>Hoe kom ik aan een sleutel?</summary>
+        <ol class="num-steps">
+          <li><b>01</b><span>Vraag de beheerder om je toe te voegen in GoatCounter. Je krijgt dan een mail.</span></li>
+          <li><b>02</b><span>Log in op <a href="https://dutchjet.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">dutchjet.goatcounter.com</a> en open <strong>API</strong> (onder je naam).</span></li>
+          <li><b>03</b><span>Maak een nieuwe sleutel (<em>New API token</em>) met alleen het vinkje <strong>Read statistics</strong>, kopieer hem en plak hem hierboven.</span></li>
+        </ol>
+        <p>De sleutel blijft alleen in deze browser bewaard. Na uitloggen is hij weg.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-  <div id="dash" hidden>
-    <p class="status" id="status" role="status"></p>
+<div id="dash" hidden>
+  <div class="kpi-wrap"><div class="kpis" id="kpis"></div></div>
 
-    <h2 class="sec" id="overzicht">Overzicht</h2>
-    <div class="kpis" id="kpis"></div>
+  <section class="sec" id="overzicht">
+    <h2 class="section-title">Hoeveel <em>bezoekers</em></h2>
+    <p class="section-lead">Per dag in de gekozen periode, met de periode ervoor als stippellijn.</p>
     <div class="card">
-      <h3>Bezoekers</h3>
       <div class="chart" id="chartVisitors"></div>
       <details class="tbl"><summary>Toon als tabel</summary><div class="scroll" id="tableVisitors"></div></details>
     </div>
@@ -68,31 +79,42 @@
       <div class="card"><h3>Apparaat</h3><div id="sizes"></div></div>
       <div class="card"><h3>Land</h3><div id="locs"></div></div>
     </div>
+  </section>
 
-    <h2 class="sec" id="vluchten">Vluchten</h2>
-    <div class="card">
-      <p class="hint">Per empty leg: hoe vaak de pop-up is geopend, gedeeld en op Reserveer is geklikt.</p>
-      <div class="scroll" id="flights"></div>
-    </div>
+  <section class="sec panel" id="vluchten">
+    <h2 class="section-title">Welke <em>vluchten</em> trekken</h2>
+    <p class="section-lead">Per empty leg: hoe vaak de pop-up is geopend, gedeeld en op Reserveer is geklikt.</p>
+    <div class="card"><div class="scroll" id="flights"></div></div>
+  </section>
 
-    <h2 class="sec" id="aanvragen">Aanvragen</h2>
-    <div class="card">
-      <p class="hint">Begonnen = iemand typt iets in het formulier. Verstuurd = echt bij jullie binnengekomen. Spam telt niet mee.</p>
-      <div class="scroll" id="forms"></div>
-    </div>
+  <section class="sec" id="aanvragen">
+    <h2 class="section-title">Van bezoek naar <em>aanvraag</em></h2>
+    <p class="section-lead">Begonnen = iemand typt iets in het formulier. Verstuurd = echt bij jullie binnengekomen. Spam telt niet mee.</p>
+    <div class="card"><div class="scroll" id="forms"></div></div>
+  </section>
 
-    <h2 class="sec" id="contact">Contact</h2>
-    <div class="card">
-      <p class="hint">Kliks op WhatsApp, bellen, mailen en Instagram, met de plek op de site.</p>
-      <div id="contactBars"></div>
-    </div>
+  <section class="sec panel" id="contact">
+    <h2 class="section-title">Direct <em>contact</em></h2>
+    <p class="section-lead">Kliks op WhatsApp, bellen, mailen en Instagram, met de plek op de site.</p>
+    <div class="card"><div id="contactBars"></div></div>
+  </section>
 
-    <h2 class="sec" id="seo">SEO in Google</h2>
+  <section class="sec" id="seo">
+    <h2 class="section-title">Gevonden in <em>Google</em></h2>
+    <p class="section-lead">Hoe vaak dutchjet.nl in Google verschijnt, waarop mensen zoeken en hoe vaak ze doorklikken.</p>
     <div id="seoBox"></div>
-  </div>
-</main>
+  </section>
+</div>
 
-<script src="js/config.js?v=1"></script>
-<script src="js/dashboard.js?v=1"></script>
+<footer>
+  <div class="footer-bar">
+    <img src="images/logo-dutchjet-light.webp" alt="Dutch Jet">
+    <p>Alleen voor intern gebruik. Cijfers uit GoatCounter en Google Search Console, zonder cookies of persoonsgegevens.</p>
+    <a href="https://www.dutchjet.nl/" rel="noopener noreferrer">Naar dutchjet.nl →</a>
+  </div>
+</footer>
+
+<script src="js/config.js?v=2"></script>
+<script src="js/dashboard.js?v=3"></script>
 </body>
 </html>
