@@ -5,7 +5,7 @@ window.DJ_CONFIG = {
   goatcounter: 'https://dutchjet.goatcounter.com',
   // OAuth client ID from Google Cloud (ends in .apps.googleusercontent.com).
   // Empty: the SEO part shows that it still has to be connected.
-  googleClientId: '',
+  googleClientId: '817077601907-vsv282mr9nuua5dtkurtcoirl04upkhf.apps.googleusercontent.com',
   // Search Console property, e.g. 'sc-domain:dutchjet.nl'. Empty: picked automatically.
   searchConsoleSite: '',
   // the public site, for links to pages and flights
