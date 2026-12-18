@@ -54,19 +54,20 @@ function range(p){
 /* ---------- GoatCounter ---------- */
 
 let lastCall = 0;
-// GoatCounter allows a few requests per second, so calls are spaced out and retried when it says "too many".
+// GoatCounter allows only a few requests per second (and the browser asks permission before each one),
+// so calls are spaced out and retried when it refuses (a refusal can also show up as a network error).
 async function gc(path, params = {}){
   const u = new URL('/api/v0/' + path, CFG.goatcounter);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') u.searchParams.set(k, v);
   for (let attempt = 0; attempt < 4; attempt++) {
-    const wait = lastCall + 300 - Date.now();
+    const wait = lastCall + 700 - Date.now();
     if (wait > 0) await sleep(wait);
     lastCall = Date.now();
     let r;
     try {
       r = await fetch(u, { headers: { Authorization: 'Bearer ' + gcKey, 'Content-Type': 'application/json' } });
     } catch (e) {
-      if (attempt < 3) { await sleep(1000); continue; }
+      if (attempt < 3) { await sleep(2000 * (attempt + 1)); continue; }
       throw new Error('Geen verbinding met GoatCounter. Controleer je internet en probeer het opnieuw.');
     }
     if (r.status === 429) { await sleep(2000 * (attempt + 1)); continue; }
@@ -275,8 +276,12 @@ function refName(name){
   if (/dutchjet\.nl/.test(n)) return 'Dutch Jet (eigen site)';
   return String(name).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 }
-function sizeName(name){
-  const n = String(name || '').toLowerCase();
+function sizeName(s){
+  // GoatCounter gives a code (phone, tablet, desktop, desktophd, unknown); older versions a name
+  const SIZES = { phone: "Telefoon", largephone: "Grote telefoon of kleine tablet", tablet: "Tablet of kleine laptop", desktop: "Computer", desktophd: "Groot computerscherm", unknown: "Onbekend" };
+  if (SIZES[s.id]) return SIZES[s.id];
+  const name = s.name;
+  const n = String(name || "").toLowerCase();
   if (/larger than hd/.test(n)) return 'Groot computerscherm';
   if (/monitor|desktop|laptop/.test(n) && !/tablet/.test(n)) return 'Computer';
   if (/large phone/.test(n)) return 'Grote telefoon of kleine tablet';
@@ -334,7 +339,7 @@ async function loadVisitors(){
     renderRefs(refs);
     const sizes = await statPage('sizes', R, 10);
     if (stale()) return;
-    bars($('#sizes'), sizes && merge(sizes.map(s => ({ label: sizeName(s.name), value: s.count }))));
+    bars($('#sizes'), sizes && merge(sizes.filter(s => s.count > 0).map(s => ({ label: sizeName(s), value: s.count }))));
     const locs = await statPage('locations', R, 8);
     if (stale()) return;
     bars($('#locs'), locs && locs.map(s => ({ label: countryName(s), value: s.count })));
